@@ -2,12 +2,7 @@
   "name": "woodcutter",
   "version": "3.0.0",
   "description": "A small, typed console logger built on winston",
-  "keywords": [
-    "log",
-    "logger",
-    "typescript",
-    "winston"
-  ],
+  "keywords": ["log", "logger", "typescript", "winston"],
   "author": "Olivier Schweitzer",
   "license": "Apache-2.0",
   "repository": {
@@ -19,9 +14,7 @@
   "engines": {
     "node": ">=20.19"
   },
-  "files": [
-    "dist"
-  ],
+  "files": ["dist"],
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
   "types": "./dist/cjs/index.d.ts",
@@ -42,9 +35,9 @@
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/mark-formats.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:smoke": "node scripts/smoke.mjs",
@@ -55,14 +48,10 @@
     "winston": "^3.19.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
+    "@biomejs/biome": "^2.6.10",
     "@types/node": "^20.19.0",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.0.0",
-    "prettier": "^3.10.1",
     "rimraf": "^6.0.0",
-    "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.2",
+    "typescript": "^7.0.2",
     "vitest": "^4.1.12"
   }
 }
