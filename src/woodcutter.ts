@@ -29,6 +29,9 @@ export class WoodCutter {
     this.logger = winston.createLogger({
       level: this.configuration.level,
       transports: [
+        // winston types `transports.Console` as an interface extending the `TransportStream`
+        // class, which this rule cannot tell apart from a plain object: a false positive.
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
         new winston.transports.Console({
           format: winston.format.printf(({ level, message }) => {
             const line = renderLine(
